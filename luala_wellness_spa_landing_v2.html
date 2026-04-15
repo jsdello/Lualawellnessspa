@@ -1,0 +1,338 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --brown: #3D1F0A;
+    --brown-mid: #6B3A1F;
+  }
+  .spa-wrap { font-family: var(--font-sans); color: var(--color-text-primary); }
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem; border-bottom: 0.5px solid var(--color-border-tertiary);
+    background: var(--color-background-primary);
+    position: sticky; top: 0; z-index: 100;
+  }
+  nav img { height: 48px; }
+  .nav-links { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  .nav-links a { font-size: 13px; text-decoration: none; color: var(--color-text-secondary); cursor: pointer; }
+  .nav-links a:hover { color: var(--gold); }
+  .btn-book { background: var(--gold); color: #fff; border: none; padding: 8px 20px; border-radius: var(--border-radius-md); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn-book:hover { background: var(--brown-mid); }
+  .hero { background: var(--color-background-secondary); padding: 4rem 2rem; text-align: center; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .hero-logo { height: 140px; margin-bottom: 1.5rem; }
+  .hero h1 { font-size: 22px; font-weight: 500; letter-spacing: 0.08em; }
+  .hero p { color: var(--color-text-secondary); font-size: 15px; margin-top: 0.5rem; max-width: 500px; margin-inline: auto; line-height: 1.7; }
+  .hero-ctas { display: flex; gap: 12px; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+  .btn-outline { border: 0.5px solid var(--gold); color: var(--gold); padding: 8px 20px; border-radius: var(--border-radius-md); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; background: transparent; display: inline-block; }
+  .btn-outline:hover { background: var(--gold); color: #fff; }
+  .section { padding: 3rem 2rem; }
+  .section-title { font-size: 18px; font-weight: 500; margin-bottom: 0.25rem; }
+  .section-sub { font-size: 14px; color: var(--color-text-secondary); margin-bottom: 2rem; }
+  .divider { width: 48px; height: 2px; background: var(--gold); margin: 0.5rem 0 1.5rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+  .service-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.25rem 1rem; text-align: center; }
+  .service-icon { font-size: 24px; margin-bottom: 0.5rem; }
+  .service-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 0.25rem; }
+  .service-card p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  /* MENU SECTION */
+  .menu-section { background: var(--color-background-secondary); border-top: 0.5px solid var(--color-border-tertiary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 600px) { .menu-grid { grid-template-columns: 1fr; } }
+  .menu-cat {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+  }
+  .menu-cat-header {
+    background: var(--gold);
+    padding: 8px 16px;
+    font-size: 13px; font-weight: 500; color: #fff;
+    letter-spacing: 0.06em; text-align: center;
+  }
+  .menu-cat-body { padding: 1rem; }
+  .menu-item { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item-name { font-size: 13px; color: var(--color-text-secondary); }
+  .menu-item-price { font-size: 13px; font-weight: 500; color: var(--color-text-primary); white-space: nowrap; margin-left: 8px; }
+  .menu-note { font-size: 11px; color: var(--color-text-secondary); margin-top: 6px; font-style: italic; }
+  .menu-col-label { font-size: 15px; font-weight: 500; text-align: center; margin-bottom: 1rem; letter-spacing: 0.06em; }
+  .addon-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 0.5px solid var(--color-border-tertiary); }
+  .addon-item:last-child { border-bottom: none; }
+  .addon-name { font-size: 13px; color: var(--color-text-secondary); display: flex; align-items: center; gap: 6px; }
+  .addon-name::before { content: "•"; color: var(--gold); }
+  .addon-price { font-size: 13px; font-weight: 500; }
+  .refresh-items { list-style: none; padding: 0; }
+  .refresh-items li { font-size: 13px; color: var(--color-text-secondary); padding: 3px 0; display: flex; align-items: center; gap: 6px; }
+  .refresh-items li::before { content: "•"; color: var(--gold); }
+  .refresh-price { font-size: 15px; font-weight: 500; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .save-badge { font-size: 11px; background: #E8F5E9; color: #2E7D32; padding: 2px 8px; border-radius: var(--border-radius-md); }
+
+  .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .info-card { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; border: 0.5px solid var(--color-border-tertiary); }
+  .info-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 0.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .info-value { font-size: 14px; font-weight: 500; line-height: 1.5; }
+  .status-open { display: inline-block; background: #E8F5E9; color: #2E7D32; font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); margin-top: 4px; }
+  .status-closed { display: inline-block; background: #FEECE7; color: #993C1D; font-size: 11px; padding: 2px 8px; border-radius: var(--border-radius-md); margin-top: 4px; }
+  .map-embed { border-radius: var(--border-radius-lg); overflow: hidden; border: 0.5px solid var(--color-border-tertiary); margin-top: 1rem; }
+  .map-embed iframe { display: block; width: 100%; height: 280px; border: none; }
+  .booking-section { background: var(--color-background-secondary); }
+  .booking-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 1rem; }
+  .booking-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.5rem; display: flex; flex-direction: column; gap: 8px; }
+  .booking-card h3 { font-size: 15px; font-weight: 500; }
+  .booking-card p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+  .fb-btn { display: flex; align-items: center; gap: 8px; background: #1877F2; color: #fff; border: none; padding: 10px 16px; border-radius: var(--border-radius-md); font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; margin-top: auto; }
+  .fb-btn:hover { background: #0d6de0; }
+  .signup-form { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 2rem; max-width: 520px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+  .form-group label { font-size: 12px; color: var(--color-text-secondary); font-weight: 500; }
+  .form-group input, .form-group select, .form-group textarea { border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; font-size: 14px; background: var(--color-background-secondary); color: var(--color-text-primary); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .submit-btn { width: 100%; background: var(--gold); color: #fff; border: none; padding: 10px; border-radius: var(--border-radius-md); font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 4px; }
+  .submit-btn:hover { background: var(--brown-mid); }
+  .success-msg { display: none; background: #E8F5E9; color: #2E7D32; padding: 12px; border-radius: var(--border-radius-md); font-size: 13px; text-align: center; margin-top: 12px; }
+  footer { background: var(--color-background-secondary); border-top: 0.5px solid var(--color-border-tertiary); padding: 2rem; text-align: center; }
+  footer img { height: 40px; opacity: 0.8; margin-bottom: 0.5rem; }
+  footer p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; }
+  footer .social-links { display: flex; gap: 12px; justify-content: center; margin: 1rem 0 0; }
+  footer .social-links a { font-size: 12px; color: var(--gold); text-decoration: none; }
+</style>
+
+<div class="spa-wrap">
+  <nav>
+    <img src="/mnt/user-data/uploads/LUALA_LOGO.png" alt="Luala Wellness Spa" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+    <span style="display:none;font-size:16px;font-weight:500;">LUALA WELLNESS SPA</span>
+    <div class="nav-links">
+      <a onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Services</a>
+      <a onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Menu &amp; Rates</a>
+      <a onclick="document.getElementById('location').scrollIntoView({behavior:'smooth'})">Location</a>
+      <a onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Booking</a>
+      <a onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Sign up</a>
+      <a href="https://www.facebook.com/lualawellnessspa" target="_blank" class="btn-book">Book now</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <img class="hero-logo" src="/mnt/user-data/uploads/LUALA_LOGO.png" alt="Luala Wellness Spa Logo" onerror="this.style.display='none'">
+    <h1>Your sanctuary of calm in Davao City</h1>
+    <p>Experience restorative wellness treatments designed to nurture body, mind, and spirit at Luala Wellness Spa.</p>
+    <div class="hero-ctas">
+      <a href="https://www.facebook.com/lualawellnessspa" target="_blank" class="btn-book">Book on Facebook</a>
+      <a onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})" class="btn-outline">View rates</a>
+    </div>
+  </div>
+
+  <div class="section" id="services">
+    <div class="section-title">Our services</div>
+    <div class="section-sub">Holistic treatments for deep relaxation and renewal</div>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🌿</div><h3>Full body massage</h3><p>Swedish, Shiatsu, Hilot & Signature</p></div>
+      <div class="service-card"><div class="service-icon">💆</div><h3>Targeted areas</h3><p>Head, shoulder, back & foot reflexology</p></div>
+      <div class="service-card"><div class="service-icon">✨</div><h3>Luala refresh</h3><p>Signature combo with reflexology & aroma</p></div>
+      <div class="service-card"><div class="service-icon">🫧</div><h3>Wellness add-ons</h3><p>Ear candling, hot stone, ventosa & aroma</p></div>
+    </div>
+  </div>
+
+  <!-- MENU & RATES -->
+  <div class="section menu-section" id="menu">
+    <div class="section-title">Menu &amp; rates</div>
+    <div class="divider"></div>
+    <p style="font-size:13px;color:var(--color-text-secondary);margin-bottom:1.5rem;">All prices in Philippine Peso (₱)</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <!-- LEFT COLUMN -->
+      <div>
+        <div class="menu-col-label" style="color:var(--gold);">Full Body Massage</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="menu-cat">
+            <div class="menu-cat-header">Swedish or Shiatsu</div>
+            <div class="menu-cat-body">
+              <div class="menu-item"><span class="menu-item-name">1 Hour</span><span class="menu-item-price">₱500</span></div>
+              <div class="menu-item"><span class="menu-item-name">2 Hours</span><span class="menu-item-price">₱900</span></div>
+            </div>
+          </div>
+          <div class="menu-cat">
+            <div class="menu-cat-header">Philippine Hilot</div>
+            <div class="menu-cat-body">
+              <div class="menu-item"><span class="menu-item-name">1 Hour</span><span class="menu-item-price">₱600</span></div>
+              <div class="menu-item"><span class="menu-item-name">2 Hours</span><span class="menu-item-price">₱1,100</span></div>
+            </div>
+          </div>
+          <div class="menu-cat">
+            <div class="menu-cat-header">Luala Signature Massage</div>
+            <div class="menu-cat-body">
+              <div class="menu-item"><span class="menu-item-name">1 Hour &amp; 30 Minutes</span><span class="menu-item-price">₱1,000</span></div>
+              <div class="menu-note">Choice of add-ons: Hotstone or Ventosa combination</div>
+            </div>
+          </div>
+          <div class="menu-cat">
+            <div class="menu-cat-header" style="background: var(--brown-mid);">Luala Refresh</div>
+            <div class="menu-cat-body">
+              <ul class="refresh-items">
+                <li>Signature Massage</li>
+                <li>30 mins Foot Reflexology</li>
+                <li>Aroma/Scent</li>
+              </ul>
+              <div class="refresh-price">
+                <span style="font-size:15px;font-weight:500;">₱1,200</span>
+                <span class="save-badge">Save ₱150</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div>
+        <div class="menu-col-label" style="color:var(--gold);">Targeted Areas</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="menu-cat">
+            <div class="menu-cat-header">Head &amp; Shoulder Massage</div>
+            <div class="menu-cat-body">
+              <div class="menu-item"><span class="menu-item-name">30 Minutes</span><span class="menu-item-price">₱300</span></div>
+              <div class="menu-item"><span class="menu-item-name">1 Hour</span><span class="menu-item-price">₱500</span></div>
+            </div>
+          </div>
+          <div class="menu-cat">
+            <div class="menu-cat-header">Back Massage</div>
+            <div class="menu-cat-body">
+              <div class="menu-item"><span class="menu-item-name">30 Minutes</span><span class="menu-item-price">₱300</span></div>
+              <div class="menu-item"><span class="menu-item-name">1 Hour</span><span class="menu-item-price">₱500</span></div>
+            </div>
+          </div>
+          <div class="menu-cat">
+            <div class="menu-cat-header">Foot Reflexology</div>
+            <div class="menu-cat-body">
+              <div class="menu-item"><span class="menu-item-name">30 Minutes</span><span class="menu-item-price">₱300</span></div>
+              <div class="menu-item"><span class="menu-item-name">1 Hour</span><span class="menu-item-price">₱500</span></div>
+              <div class="menu-item"><span class="menu-item-name">1 Hour &amp; 30 Minutes</span><span class="menu-item-price">₱700</span></div>
+            </div>
+          </div>
+          <div class="menu-cat">
+            <div class="menu-cat-header" style="background: var(--brown-mid);">Wellness Add-Ons</div>
+            <div class="menu-cat-body">
+              <div class="addon-item"><span class="addon-name">Ear Candling</span><span class="addon-price">₱100</span></div>
+              <div class="addon-item"><span class="addon-name">Hot Stone</span><span class="addon-price">₱200</span></div>
+              <div class="addon-item"><span class="addon-name">Ventosa</span><span class="addon-price">₱200</span></div>
+              <div class="addon-item"><span class="addon-name">Aroma/Scent</span><span class="addon-price">₱50</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="location" style="background: var(--color-background-primary); border-top: 0.5px solid var(--color-border-tertiary); border-bottom: 0.5px solid var(--color-border-tertiary);">
+    <div class="section-title">Find us</div>
+    <div class="divider"></div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-label">Address</div>
+        <div class="info-value">Unit 1 &amp; 2, G/F, EPD Land Building<br>Km.7 Mandug Rd, Buhangin<br>Davao City, 8000 Davao del Sur</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Phone</div>
+        <div class="info-value"><a href="tel:09360796776" style="color:var(--gold);text-decoration:none;">0936 079 6776</a></div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Hours</div>
+        <div class="info-value">2 PM – 2 AM daily</div>
+        <span id="status-badge" class="status-open">Open now</span>
+      </div>
+    </div>
+    <div class="map-embed">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.1!2d125.617!3d7.1!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sEPD+Land+Building+Km+7+Mandug+Road+Buhangin+Davao+City!5e0!3m2!1sen!2sph!4v1" allowfullscreen="" loading="lazy" title="Luala Wellness Spa location"></iframe>
+    </div>
+    <div style="margin-top:0.75rem;">
+      <a href="https://maps.google.com/?q=EPD+Land+Building+Km+7+Mandug+Road+Buhangin+Davao+City" target="_blank" style="font-size:13px;color:var(--gold);text-decoration:none;">Open in Google Maps →</a>
+    </div>
+  </div>
+
+  <div class="section booking-section" id="booking">
+    <div class="section-title">Book your visit</div>
+    <div class="section-sub">Reserve your session through Facebook or call us directly</div>
+    <div class="booking-options">
+      <div class="booking-card">
+        <h3>Book via Facebook</h3>
+        <p>Message us on our Facebook page to check availability and book your preferred service.</p>
+        <a href="https://www.facebook.com/lualawellnessspa" target="_blank" class="fb-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          Book on Facebook
+        </a>
+      </div>
+      <div class="booking-card">
+        <h3>Call or text us</h3>
+        <p>Reach us directly during operating hours (2 PM – 2 AM) and we'll set up your appointment.</p>
+        <a href="tel:09360796776" class="btn-book" style="text-decoration:none;padding:10px 16px;font-size:13px;display:inline-block;margin-top:auto;">Call 0936 079 6776</a>
+      </div>
+      <div class="booking-card">
+        <h3>Walk-in welcome</h3>
+        <p>Drop by our spa at Km.7 Mandug Rd, Buhangin. Our team will assist you with available slots.</p>
+        <a href="https://maps.google.com/?q=EPD+Land+Building+Km+7+Mandug+Road+Buhangin+Davao+City" target="_blank" class="btn-outline" style="text-align:center;padding:10px 16px;font-size:13px;display:inline-block;margin-top:auto;">Get directions</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="signup">
+    <div class="section-title">Join our wellness community</div>
+    <div class="section-sub">Sign up for exclusive offers, wellness tips, and early access to promos</div>
+    <div class="signup-form">
+      <div class="form-row">
+        <div class="form-group"><label>First name</label><input type="text" id="fname" placeholder="Maria"></div>
+        <div class="form-group"><label>Last name</label><input type="text" id="lname" placeholder="Santos"></div>
+      </div>
+      <div class="form-group"><label>Email address</label><input type="email" id="email" placeholder="you@email.com"></div>
+      <div class="form-group"><label>Phone number</label><input type="tel" id="phone" placeholder="0917 123 4567"></div>
+      <div class="form-group">
+        <label>Favourite service</label>
+        <select id="service">
+          <option value="">Select a service…</option>
+          <option>Swedish or Shiatsu</option>
+          <option>Philippine Hilot</option>
+          <option>Luala Signature Massage</option>
+          <option>Luala Refresh</option>
+          <option>Head &amp; Shoulder Massage</option>
+          <option>Back Massage</option>
+          <option>Foot Reflexology</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Special requests or notes</label><textarea id="notes" placeholder="Any health conditions, preferences, or questions…"></textarea></div>
+      <button class="submit-btn" onclick="submitForm()">Join the community</button>
+      <div class="success-msg" id="success-msg">Welcome to Luala Wellness Spa! We'll be in touch soon with exclusive offers and updates.</div>
+    </div>
+  </div>
+
+  <footer>
+    <img src="/mnt/user-data/uploads/LUALA_LOGO.png" alt="Luala Wellness Spa" onerror="this.style.display='none'">
+    <p>Unit 1 &amp; 2, G/F, EPD Land Building, Km.7 Mandug Rd, Buhangin, Davao City, 8000 Davao del Sur<br>Open daily 2 PM – 2 AM &nbsp;·&nbsp; 0936 079 6776</p>
+    <div class="social-links">
+      <a href="https://www.facebook.com/lualawellnessspa" target="_blank">Facebook</a>
+      <a href="tel:09360796776">Call us</a>
+    </div>
+    <p style="margin-top:1rem;font-size:11px;">&copy; 2026 Luala Wellness Spa. All rights reserved.</p>
+  </footer>
+</div>
+
+<script>
+function submitForm() {
+  const fname = document.getElementById('fname').value.trim();
+  const email = document.getElementById('email').value.trim();
+  if (!fname || !email) { alert('Please enter your name and email to sign up.'); return; }
+  document.getElementById('success-msg').style.display = 'block';
+  document.querySelector('.submit-btn').textContent = 'Signed up!';
+  document.querySelector('.submit-btn').style.background = '#2E7D32';
+  document.querySelector('.submit-btn').disabled = true;
+}
+function updateStatus() {
+  const h = new Date().getHours();
+  const badge = document.getElementById('status-badge');
+  const isOpen = h >= 14 || h < 2;
+  badge.textContent = isOpen ? 'Open now' : 'Currently closed';
+  badge.className = isOpen ? 'status-open' : 'status-closed';
+}
+updateStatus();
+</script>
